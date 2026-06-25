@@ -1,0 +1,169 @@
+小游戏代码发一下
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>石头剪刀布猜拳游戏</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+        body {
+            background-color: #f0f6ff;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        h1 {
+            color: #2d5299;
+            margin-bottom: 30px;
+        }
+        .score-box {
+            font-size: 20px;
+            margin-bottom: 25px;
+            color: #333;
+        }
+        .result-box {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 25px 0;
+            height: 35px;
+        }
+        .game-area {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin: 30px 0;
+        }
+        .player, .computer {
+            width: 150px;
+        }
+        .title {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 12px;
+        }
+        .img-box {
+            width: 130px;
+            height: 130px;
+            background: #fff;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            box-shadow: 0 3px 10px #ccd6e8;
+        }
+        .choose-box {
+            margin-top: 40px;
+        }
+        .btn {
+            padding: 12px 30px;
+            margin: 0 10px;
+            border: none;
+            border-radius: 8px;
+            background: #427bdd;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn:hover {
+            background: #2d5fc4;
+            transform: translateY(-2px);
+        }
+        .reset {
+            background: #dd5555;
+            margin-top:20px;
+        }
+        .reset:hover {
+            background: #c43c3c;
+        }
+    </style>
+</head>
+<body>
+    <h1>石头剪刀布在线猜拳</h1>
+    <div class="score-box">
+        我方得分：<span id="userScore">0</span> &nbsp;&nbsp;
+        电脑得分：<span id="pcScore">0</span>
+    </div>
+
+    <div class="game-area">
+        <div class="player">
+            <div class="title">你的选择</div>
+            <div class="img-box" id="userShow">✊</div>
+        </div>
+        <div class="computer">
+            <div class="title">电脑选择</div>
+            <div class="img-box" id="pcShow">✊</div>
+        </div>
+    </div>
+
+    <div class="result-box" id="resultText">请选择石头、剪刀、布开始游戏</div>
+
+    <div class="choose-box">
+        <button class="btn" onclick="play('rock')">✊ 石头</button>
+        <button class="btn" onclick="play('scissors')">✌️ 剪刀</button>
+        <button class="btn" onclick="play('paper')">🖐️ 布</button>
+        <br>
+        <button class="btn reset" onclick="resetGame()">重置游戏</button>
+    </div>
+
+    <script>
+        // 数据定义
+        let userScore = 0;
+        let pcScore = 0;
+        const emoji = {
+            rock: '✊',
+            scissors: '✌️',
+            paper: '🖐️'
+        };
+
+        // 游戏逻辑
+        function play(userSelect) {
+            // 电脑随机出拳
+            const arr = ['rock', 'scissors', 'paper'];
+            const pcSelect = arr[Math.floor(Math.random() * 3)];
+
+            // 页面展示
+            document.getElementById('userShow').innerText = emoji[userSelect];
+            document.getElementById('pcShow').innerText = emoji[pcSelect];
+
+            // 判断胜负
+            let res = '';
+            if (userSelect === pcSelect) {
+                res = '平局！再来一局';
+            } else if (
+                (userSelect === 'rock' && pcSelect === 'scissors') ||
+                (userSelect === 'scissors' && pcSelect === 'paper') ||
+                (userSelect === 'paper' && pcSelect === 'rock')
+            ) {
+                res = '🎉 你赢了！';
+                userScore++;
+            } else {
+                res = '😥 电脑赢了';
+                pcScore++;
+            }
+
+            // 更新分数和结果文字
+            document.getElementById('resultText').innerText = res;
+            document.getElementById('userScore').innerText = userScore;
+            document.getElementById('pcScore').innerText = pcScore;
+        }
+
+        // 重置游戏
+        function resetGame() {
+            userScore = 0;
+            pcScore = 0;
+            document.getElementById('userScore').innerText = 0;
+            document.getElementById('pcScore').innerText = 0;
+            document.getElementById('userShow').innerText = '✊';
+            document.getElementById('pcShow').innerText = '✊';
+            document.getElementById('resultText').innerText = '请选择石头、剪刀、布开始游戏';
+        }
+    </script>
+</body>
+</html>
